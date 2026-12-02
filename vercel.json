@@ -6,6 +6,16 @@
       "destination": "/api/$1"
     },
     {
+      "source": "/((?!api/)[^.]*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "detailvlak-presupuesto.vercel.app"
+        }
+      ],
+      "destination": "/presupuesto.html"
+    },
+    {
       "source": "/presupuesto",
       "destination": "/presupuesto.html"
     },

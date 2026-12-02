@@ -963,7 +963,7 @@ ${createdRequest.vehicle_plate ? `🔖 *Matrícula:* ${createdRequest.vehicle_pl
 🛠️ *Tratamientos elegidos:*
 ${servicesListText}${productsListText}${discountText}
 
-💰 *TOTAL ESTIMADO:* $${createdRequest.total_amount.toLocaleString('es-UY')} UYU
+💰 *TOTAL DESDE:* $${createdRequest.total_amount.toLocaleString('es-UY')} UYU
 ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n` : ''}
 ¿Tienen disponibilidad para coordinar el turno?`;
 
@@ -1004,7 +1004,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
   return (
     <div
       ref={topRef}
-      className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-[#0B0B0C] flex flex-col justify-between selection:bg-[#1E5EFF]/15 selection:text-[#1E5EFF] font-inter antialiased"
+      className="min-h-screen w-full max-w-full overflow-x-hidden bg-white text-[#0B0B0C] flex flex-col justify-between selection:bg-[#0B0B0C]/15 selection:text-[#0B0B0C] font-inter antialiased"
     >
       {/* --------------------------------------------------------------------- */}
       {/* 1. ENCABEZADO COMPACTO Y FIJO                                         */}
@@ -1073,7 +1073,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
               <button
                 type="button"
                 onClick={scrollToConfig}
-                className="h-[52px] px-6 sm:px-8 rounded-[12px] bg-[#1E5EFF] hover:bg-[#1747C7] text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs active:scale-98"
+                className="h-[52px] px-6 sm:px-8 rounded-[12px] bg-[#0B0B0C] hover:bg-[#2A2D31] text-white font-semibold text-[15px] inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs active:scale-98"
               >
                 <span>Armar mi presupuesto</span>
                 <ArrowRight className="w-4 h-4" />
@@ -1128,7 +1128,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
               <div className="pt-6">
                 <div className="flex items-end justify-between gap-3 mb-3">
                   <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#1E5EFF] block">
+                    <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#0B0B0C] block">
                       Trabajos reales en nuestro taller
                     </span>
                     <h2 className="text-[20px] sm:text-[22px] font-bold text-[#0B0B0C] leading-tight">
@@ -1158,7 +1158,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                         <span className="text-white text-[14px] font-semibold leading-snug block line-clamp-2">
                           {t.shortName || t.name}
                         </span>
-                        <span className="text-[#8FB3FF] text-[12px] font-semibold">Ver servicio →</span>
+                        <span className="text-[#A9AEB6] text-[12px] font-semibold">Ver servicio →</span>
                       </div>
                     </button>
                   ))}
@@ -1184,7 +1184,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
         <div className="bg-[#F5F6F7] border-y border-[#E6E8EB] sticky top-[60px] z-30 py-2.5 px-5 sm:px-6">
           <div className="max-w-[1080px] mx-auto flex items-center justify-between gap-3">
             <div className="flex items-center gap-2 text-[13px] min-w-0 flex-1 truncate">
-              <span className="text-[#1E5EFF] font-semibold shrink-0">
+              <span className="text-[#0B0B0C] font-semibold shrink-0">
                 Paso {currentStep} de 4:
               </span>
               <span className="text-[#0B0B0C] font-semibold truncate">
@@ -1216,7 +1216,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                     }}
                     className={`w-6 h-6 sm:w-7 sm:h-7 rounded-full text-[11px] sm:text-[12px] font-semibold flex items-center justify-center transition-colors ${
                       isActive
-                        ? 'bg-[#1E5EFF] text-white shadow-xs'
+                        ? 'bg-[#0B0B0C] text-white shadow-xs'
                         : isPassed
                         ? 'bg-[#0B0B0C] text-white hover:bg-neutral-800 cursor-pointer'
                         : 'bg-[#E6E8EB] text-[#6B7079] cursor-not-allowed'
@@ -1306,7 +1306,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                     }}
                     className={`p-4 rounded-[14px] cursor-pointer transition-all flex flex-col justify-between ${
                       isSelected
-                        ? 'border-2 border-[#1E5EFF] bg-[#EEF3FF] shadow-xs'
+                        ? 'border-2 border-[#0B0B0C] bg-[#F0F1F2] shadow-xs'
                         : 'bg-white border border-[#E6E8EB] hover:shadow-xs'
                     }`}
                   >
@@ -1314,14 +1314,14 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       <div
                         className={`w-9 h-9 rounded-[10px] flex items-center justify-center transition-colors ${
                           isSelected
-                            ? 'bg-[#1E5EFF] text-white shadow-xs'
+                            ? 'bg-[#0B0B0C] text-white shadow-xs'
                             : 'bg-[#F5F6F7] text-[#6B7079]'
                         }`}
                       >
                         <IconComponent className="w-4 h-4" />
                       </div>
                       {isSelected ? (
-                        <div className="w-5 h-5 rounded-full bg-[#1E5EFF] text-white flex items-center justify-center">
+                        <div className="w-5 h-5 rounded-full bg-[#0B0B0C] text-white flex items-center justify-center">
                           <Check className="w-3.5 h-3.5" />
                         </div>
                       ) : (
@@ -1376,7 +1376,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
 
             {/* Regla de calidad en interiores DetailVlak */}
             <div className="p-4 rounded-[14px] bg-[#F5F6F7] border border-[#E6E8EB] flex items-start gap-3">
-              <ShieldCheck className="w-4 h-4 text-[#1E5EFF] shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-[#0B0B0C] shrink-0 mt-0.5" />
               <div className="space-y-0.5 text-[13px]">
                 <strong className="text-[#0B0B0C] block font-semibold">
                   Regla de calidad en interiores:
@@ -1420,17 +1420,17 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                             key={pkg.id}
                             className={`p-4 rounded-[14px] border transition-all flex flex-col justify-between ${
                               isAllSelected
-                                ? 'bg-[#EEF3FF] border-[#1E5EFF] shadow-xs'
+                                ? 'bg-[#F0F1F2] border-[#0B0B0C] shadow-xs'
                                 : 'bg-white border-[#E6E8EB] hover:shadow-xs'
                             }`}
                           >
                             <div className="space-y-2">
                               <div className="flex items-center justify-between gap-2 flex-wrap">
-                                <span className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#1E5EFF]">
+                                <span className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#0B0B0C]">
                                   Combo ahorro
                                 </span>
                                 {savings > 0 && (
-                                  <span className="text-[13px] text-[#1E5EFF] font-semibold">
+                                  <span className="text-[13px] text-[#0B0B0C] font-semibold">
                                     Ahorrás ${savings.toLocaleString('es-UY')}
                                   </span>
                                 )}
@@ -1475,7 +1475,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                                     ${individualTotal.toLocaleString('es-UY')}
                                   </span>
                                 )}
-                                <span className="text-[20px] font-bold font-mono tabular-nums text-[#1E5EFF]">
+                                <span className="text-[20px] font-bold font-mono tabular-nums text-[#0B0B0C]">
                                   ${pkgPrice.toLocaleString('es-UY')}{' '}
                                   <span className="text-[13px] text-[#6B7079] font-normal">UYU</span>
                                 </span>
@@ -1486,7 +1486,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                                 onClick={() => handleApplyPackage(pkg)}
                                 className={`px-4 py-2 rounded-[10px] text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                                   isAllSelected
-                                    ? 'bg-[#1E5EFF] text-white'
+                                    ? 'bg-[#0B0B0C] text-white'
                                     : 'bg-white border border-[#E6E8EB] text-[#0B0B0C] hover:bg-[#F5F6F7]'
                                 }`}
                               >
@@ -1557,7 +1557,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       key={tariff.id}
                       className={`group rounded-[14px] border overflow-hidden flex flex-col justify-between bg-white transition-all ${
                         isSelected
-                          ? 'border-[#1E5EFF] shadow-xs'
+                          ? 'border-[#0B0B0C] shadow-xs'
                           : 'border-[#E6E8EB] hover:shadow-xs'
                       }`}
                     >
@@ -1597,7 +1597,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
 
                           {hasVideo && (
                             <span className="bg-[#0B0B0C]/85 backdrop-blur-xs text-white text-[11px] font-medium px-2 py-0.5 rounded-[6px] flex items-center gap-1">
-                              <Play className="w-3 h-3 text-[#1E5EFF] fill-[#1E5EFF]" /> Video
+                              <Play className="w-3 h-3 text-[#0B0B0C] fill-[#0B0B0C]" /> Video
                             </span>
                           )}
                         </div>
@@ -1610,7 +1610,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                           className="space-y-1 cursor-pointer"
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <h3 className="text-[17px] font-semibold text-[#0B0B0C] group-hover:text-[#1E5EFF] transition-colors leading-snug">
+                            <h3 className="text-[17px] font-semibold text-[#0B0B0C] group-hover:text-[#0B0B0C] transition-colors leading-snug">
                               {tariff.shortName || tariff.name}
                             </h3>
                           </div>
@@ -1626,8 +1626,9 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
 
                         {/* Fila inferior con precio en azul a la derecha y botón Agregar */}
                         <div className="pt-3 border-t border-[#E6E8EB] flex items-center justify-between gap-3">
-                          <div className="text-right">
-                            <span className="text-[20px] font-bold font-mono tabular-nums text-[#1E5EFF]">
+                          <div className="text-left leading-none">
+                            <span className="block text-[11px] font-medium uppercase tracking-wide text-[#6B7079] mb-1">desde</span>
+                            <span className="text-[20px] font-bold font-mono tabular-nums text-[#0B0B0C]">
                               ${effectivePrice.toLocaleString('es-UY')}
                             </span>
                           </div>
@@ -1637,7 +1638,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                             onClick={() => handleToggleService(tariff.id)}
                             className={`h-[38px] px-4 rounded-[10px] text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer ${
                               isSelected
-                                ? 'bg-[#1E5EFF] text-white shadow-xs'
+                                ? 'bg-[#0B0B0C] text-white shadow-xs'
                                 : 'bg-white border border-[#E6E8EB] text-[#0B0B0C] hover:bg-[#F5F6F7]'
                             }`}
                           >
@@ -1675,7 +1676,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       </h3>
                     </div>
                     {promoRules?.product_upsell_discount_enabled && (
-                      <span className="text-[13px] text-[#1E5EFF] font-semibold">
+                      <span className="text-[13px] text-[#0B0B0C] font-semibold">
                         +{promoRules.product_upsell_discount_percent}% OFF en servicios
                       </span>
                     )}
@@ -1691,7 +1692,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                             key={prod.id}
                             className={`p-4 rounded-[14px] border transition-all flex items-center justify-between gap-3 ${
                               isSelected
-                                ? 'bg-[#EEF3FF] border-[#1E5EFF]'
+                                ? 'bg-[#F0F1F2] border-[#0B0B0C]'
                                 : 'bg-white border-[#E6E8EB] hover:shadow-xs'
                             }`}
                           >
@@ -1704,7 +1705,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                                   {prod.short_description}
                                 </p>
                               )}
-                              <span className="text-[15px] font-bold font-mono tabular-nums text-[#1E5EFF] block pt-1">
+                              <span className="text-[15px] font-bold font-mono tabular-nums text-[#0B0B0C] block pt-1">
                                 ${prod.price.toLocaleString('es-UY')}{' '}
                                 <span className="text-[12px] text-[#6B7079] font-normal">UYU</span>
                               </span>
@@ -1715,7 +1716,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                               onClick={() => handleToggleProduct(prod.id)}
                               className={`h-[38px] px-3.5 rounded-[10px] text-[13px] font-semibold shrink-0 transition-colors cursor-pointer ${
                                 isSelected
-                                  ? 'bg-[#1E5EFF] text-white'
+                                  ? 'bg-[#0B0B0C] text-white'
                                   : 'bg-white border border-[#E6E8EB] text-[#0B0B0C] hover:bg-[#F5F6F7]'
                               }`}
                             >
@@ -1766,8 +1767,8 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                         !day.isAvailable
                           ? 'bg-[#F5F6F7] border-[#E6E8EB] opacity-50 cursor-not-allowed'
                           : isSelected
-                          ? 'bg-[#EEF3FF] border-2 border-[#1E5EFF] shadow-xs cursor-pointer'
-                          : 'bg-white border-[#E6E8EB] hover:border-[#1E5EFF]/50 cursor-pointer'
+                          ? 'bg-[#F0F1F2] border-2 border-[#0B0B0C] shadow-xs cursor-pointer'
+                          : 'bg-white border-[#E6E8EB] hover:border-[#0B0B0C]/50 cursor-pointer'
                       }`}
                     >
                       <span className="text-[12px] font-medium text-[#6B7079] uppercase block">
@@ -1775,7 +1776,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       </span>
                       <span
                         className={`text-[15px] font-bold block my-1 ${
-                          isSelected ? 'text-[#1E5EFF]' : 'text-[#0B0B0C]'
+                          isSelected ? 'text-[#0B0B0C]' : 'text-[#0B0B0C]'
                         }`}
                       >
                         {day.displayDate}
@@ -1784,11 +1785,11 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       <span
                         className={`text-[11px] font-medium px-2 py-0.5 rounded-[6px] inline-block mt-1 ${
                           day.isPromo
-                            ? 'bg-[#EEF3FF] text-[#1E5EFF] font-semibold'
+                            ? 'bg-[#F0F1F2] text-[#0B0B0C] font-semibold'
                             : !day.isAvailable
                             ? 'bg-[#E6E8EB] text-[#6B7079]'
                             : isSelected
-                            ? 'bg-[#1E5EFF] text-white'
+                            ? 'bg-[#0B0B0C] text-white'
                             : 'bg-[#F5F6F7] text-[#6B7079]'
                         }`}
                       >
@@ -1818,7 +1819,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       onClick={() => setPreferredTimeSlot(slot.key as any)}
                       className={`p-3.5 rounded-[12px] border cursor-pointer transition-all ${
                         isSelected
-                          ? 'bg-[#EEF3FF] border-2 border-[#1E5EFF]'
+                          ? 'bg-[#F0F1F2] border-2 border-[#0B0B0C]'
                           : 'bg-white border-[#E6E8EB] hover:bg-[#F5F6F7]'
                       }`}
                     >
@@ -1867,8 +1868,8 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                 <span>
                   Tratamientos elegidos ({selectedCategory}) • {selectedServices.length} servicios
                 </span>
-                <span className="text-[#1E5EFF] font-mono text-[17px] font-bold tabular-nums">
-                  ${finalTotal.toLocaleString('es-UY')} UYU
+                <span className="text-[#0B0B0C] font-mono text-[17px] font-bold tabular-nums">
+                  desde ${finalTotal.toLocaleString('es-UY')} UYU
                 </span>
               </div>
               <div className="space-y-1.5 text-[13px]">
@@ -1885,7 +1886,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                   </div>
                 ))}
                 {discountDetails.totalDiscount > 0 && (
-                  <div className="pt-2 border-t border-[#E6E8EB] flex items-center justify-between text-[#1E5EFF] font-semibold">
+                  <div className="pt-2 border-t border-[#E6E8EB] flex items-center justify-between text-[#0B0B0C] font-semibold">
                     <span>Descuentos acumulados:</span>
                     <span className="font-mono tabular-nums">-${discountDetails.totalDiscount.toLocaleString('es-UY')}</span>
                   </div>
@@ -1896,7 +1897,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
             {/* Cupón de descuento */}
             <div className="p-4 rounded-[14px] bg-white border border-[#E6E8EB] space-y-2.5">
               <span className="text-[13px] font-medium text-[#0B0B0C] flex items-center gap-1.5">
-                <Tag className="w-4 h-4 text-[#1E5EFF]" />
+                <Tag className="w-4 h-4 text-[#0B0B0C]" />
                 <span>¿Tenés un cupón de descuento?</span>
               </span>
 
@@ -1906,7 +1907,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                   placeholder="Ej: DETAIL10"
                   value={couponCode}
                   onChange={(e) => setCouponCode(e.target.value.toUpperCase())}
-                  className="flex-1 bg-white border border-[#E6E8EB] rounded-[12px] h-[52px] px-4 text-[15px] text-[#0B0B0C] uppercase font-mono font-medium focus:outline-hidden focus:border-[#1E5EFF] focus:ring-1 focus:ring-[#1E5EFF]"
+                  className="flex-1 bg-white border border-[#E6E8EB] rounded-[12px] h-[52px] px-4 text-[15px] text-[#0B0B0C] uppercase font-mono font-medium focus:outline-hidden focus:border-[#0B0B0C] focus:ring-1 focus:ring-[#0B0B0C]"
                 />
                 <button
                   type="button"
@@ -1918,8 +1919,8 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
               </div>
 
               {appliedCoupon && (
-                <div className="text-[13px] text-[#1E5EFF] font-medium flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4 text-[#1E5EFF]" />
+                <div className="text-[13px] text-[#0B0B0C] font-medium flex items-center gap-1">
+                  <CheckCircle2 className="w-4 h-4 text-[#0B0B0C]" />
                   <span>Cupón {appliedCoupon.code} aplicado ({appliedCoupon.description})</span>
                 </div>
               )}
@@ -1946,7 +1947,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <label className="text-[13px] font-medium text-[#3A3D42] block">
-                      Nombre y apellido <span className="text-[#1E5EFF]">*</span>
+                      Nombre y apellido <span className="text-[#0B0B0C]">*</span>
                     </label>
                     <input
                       type="text"
@@ -1954,13 +1955,13 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       placeholder="Ej: Juan Pérez"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#1E5EFF] focus:ring-1 focus:ring-[#1E5EFF] transition-all"
+                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#0B0B0C] focus:ring-1 focus:ring-[#0B0B0C] transition-all"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <label className="text-[13px] font-medium text-[#3A3D42] block">
-                      WhatsApp / Celular <span className="text-[#1E5EFF]">*</span>
+                      WhatsApp / Celular <span className="text-[#0B0B0C]">*</span>
                     </label>
                     <input
                       type="tel"
@@ -1968,7 +1969,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       placeholder="Ej: 099 123 456"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#1E5EFF] focus:ring-1 focus:ring-[#1E5EFF] transition-all"
+                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#0B0B0C] focus:ring-1 focus:ring-[#0B0B0C] transition-all"
                     />
                   </div>
                 </div>
@@ -1982,7 +1983,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                     placeholder="tunombre@email.com"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#1E5EFF] focus:ring-1 focus:ring-[#1E5EFF] transition-all"
+                    className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#0B0B0C] focus:ring-1 focus:ring-[#0B0B0C] transition-all"
                   />
                 </div>
               </div>
@@ -2001,7 +2002,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       placeholder="Ej: Volkswagen"
                       value={vehicleBrand}
                       onChange={(e) => setVehicleBrand(e.target.value)}
-                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#1E5EFF] focus:ring-1 focus:ring-[#1E5EFF] transition-all"
+                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#0B0B0C] focus:ring-1 focus:ring-[#0B0B0C] transition-all"
                     />
                   </div>
 
@@ -2012,7 +2013,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       placeholder="Ej: Golf GTI"
                       value={vehicleModel}
                       onChange={(e) => setVehicleModel(e.target.value)}
-                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#1E5EFF] focus:ring-1 focus:ring-[#1E5EFF] transition-all"
+                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#0B0B0C] focus:ring-1 focus:ring-[#0B0B0C] transition-all"
                     />
                   </div>
 
@@ -2023,7 +2024,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       placeholder="Ej: 2021"
                       value={vehicleYear}
                       onChange={(e) => setVehicleYear(e.target.value)}
-                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#1E5EFF] focus:ring-1 focus:ring-[#1E5EFF] transition-all"
+                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#0B0B0C] focus:ring-1 focus:ring-[#0B0B0C] transition-all"
                     />
                   </div>
                 </div>
@@ -2036,7 +2037,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       placeholder="Ej: SBX 4821"
                       value={vehiclePlate}
                       onChange={(e) => setVehiclePlate(e.target.value)}
-                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] uppercase font-mono focus:outline-hidden focus:border-[#1E5EFF] focus:ring-1 focus:ring-[#1E5EFF] transition-all"
+                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] uppercase font-mono focus:outline-hidden focus:border-[#0B0B0C] focus:ring-1 focus:ring-[#0B0B0C] transition-all"
                     />
                   </div>
 
@@ -2046,7 +2047,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                       type="date"
                       value={preferredDate}
                       onChange={(e) => setPreferredDate(e.target.value)}
-                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] text-[15px] focus:outline-hidden focus:border-[#1E5EFF] focus:ring-1 focus:ring-[#1E5EFF] transition-all"
+                      className="w-full h-[52px] bg-white border border-[#E6E8EB] rounded-[12px] px-4 text-[#0B0B0C] text-[15px] focus:outline-hidden focus:border-[#0B0B0C] focus:ring-1 focus:ring-[#0B0B0C] transition-all"
                     />
                   </div>
                 </div>
@@ -2060,7 +2061,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                     placeholder="Contanos si tiene rayas profundas, manchas en las butacas o algo puntual a tratar..."
                     value={comments}
                     onChange={(e) => setComments(e.target.value)}
-                    className="w-full bg-white border border-[#E6E8EB] rounded-[12px] p-3.5 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#1E5EFF] focus:ring-1 focus:ring-[#1E5EFF] transition-all"
+                    className="w-full bg-white border border-[#E6E8EB] rounded-[12px] p-3.5 text-[#0B0B0C] placeholder-[#6B7079] text-[15px] focus:outline-hidden focus:border-[#0B0B0C] focus:ring-1 focus:ring-[#0B0B0C] transition-all"
                   />
                 </div>
               </div>
@@ -2078,7 +2079,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
               <button
                 type="submit"
                 disabled={isSubmitting}
-                className="w-full h-[52px] rounded-[12px] bg-[#1E5EFF] hover:bg-[#1747C7] text-white font-semibold text-[15px] flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
+                className="w-full h-[52px] rounded-[12px] bg-[#0B0B0C] hover:bg-[#2A2D31] text-white font-semibold text-[15px] flex items-center justify-center gap-2 transition-colors cursor-pointer disabled:opacity-50 shadow-xs"
               >
                 <span>{isSubmitting ? 'Generando presupuesto...' : 'Ver mi presupuesto terminado'}</span>
                 <ArrowRight className="w-4 h-4" />
@@ -2094,7 +2095,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
           <div className="space-y-6 max-w-2xl mx-auto">
             {/* Header de Éxito */}
             <div className="text-center space-y-2">
-              <div className="w-12 h-12 rounded-full bg-[#EEF3FF] text-[#1E5EFF] flex items-center justify-center mx-auto">
+              <div className="w-12 h-12 rounded-full bg-[#F0F1F2] text-[#0B0B0C] flex items-center justify-center mx-auto">
                 <Check className="w-6 h-6" />
               </div>
               <h2 className="text-[32px] font-bold leading-[1.15] text-[#0B0B0C]">
@@ -2172,7 +2173,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
 
               {/* Descuentos Aplicados */}
               {createdRequest.applied_discount && createdRequest.applied_discount.discount_amount > 0 && (
-                <div className="pt-2 border-t border-[#E6E8EB] flex items-center justify-between text-[13px] text-[#1E5EFF] font-semibold">
+                <div className="pt-2 border-t border-[#E6E8EB] flex items-center justify-between text-[13px] text-[#0B0B0C] font-semibold">
                   <span>Descuento aplicado:</span>
                   <span className="font-mono tabular-nums">-${createdRequest.applied_discount.discount_amount.toLocaleString('es-UY')} UYU</span>
                 </div>
@@ -2180,12 +2181,15 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
 
               {/* Total Final Destacado */}
               <div className="pt-4 border-t border-[#E6E8EB] flex items-center justify-between">
-                <span className="font-semibold text-[15px] text-[#0B0B0C]">TOTAL ESTIMADO:</span>
-                <span className="text-[24px] font-bold text-[#1E5EFF] font-mono tabular-nums">
+                <span className="font-semibold text-[15px] text-[#0B0B0C]">TOTAL DESDE:</span>
+                <span className="text-[24px] font-bold text-[#0B0B0C] font-mono tabular-nums">
                   ${createdRequest.total_amount.toLocaleString('es-UY')}{' '}
                   <span className="text-[13px] text-[#6B7079] font-normal">UYU</span>
                 </span>
               </div>
+              <p className="text-[12px] text-[#6B7079] leading-relaxed">
+                Precios de referencia. Te confirmamos el precio final por WhatsApp después de ver tu vehículo.
+              </p>
             </div>
 
             {/* Botones de Acción */}
@@ -2193,7 +2197,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
               <button
                 type="button"
                 onClick={handleConfirmWhatsApp}
-                className="w-full h-[52px] rounded-[12px] bg-[#1E5EFF] hover:bg-[#1747C7] text-white font-semibold text-[15px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-xs"
+                className="w-full h-[52px] rounded-[12px] bg-[#0B0B0C] hover:bg-[#2A2D31] text-white font-semibold text-[15px] flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-xs"
               >
                 <MessageCircle className="w-5 h-5 text-[#25D366] fill-[#25D366]" />
                 <span>Confirmar por WhatsApp</span>
@@ -2265,7 +2269,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                 href="https://www.instagram.com/detailvlak/"
                 target="_blank"
                 rel="noreferrer"
-                className="text-[13px] text-[#1E5EFF] font-medium hover:underline inline-flex items-center gap-1"
+                className="text-[13px] text-[#0B0B0C] font-medium hover:underline inline-flex items-center gap-1"
               >
                 <span>Ver más trabajos en Instagram @detailvlak</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -2292,9 +2296,9 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                     className="p-5 rounded-[14px] bg-white border border-[#E6E8EB] space-y-3 flex flex-col justify-between shadow-xs"
                   >
                     <div className="space-y-2">
-                      <div className="flex items-center gap-1 text-[#1E5EFF]">
+                      <div className="flex items-center gap-1 text-[#0B0B0C]">
                         {Array.from({ length: rev.rating || 5 }).map((_, i) => (
-                          <Star key={i} className="w-3.5 h-3.5 fill-[#1E5EFF] text-[#1E5EFF]" />
+                          <Star key={i} className="w-3.5 h-3.5 fill-[#0B0B0C] text-[#0B0B0C]" />
                         ))}
                       </div>
                       <p className="text-[15px] text-[#3A3D42] leading-relaxed">
@@ -2413,18 +2417,19 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                 <div className="text-[22px] font-bold text-white font-mono leading-tight tabular-nums">
                   {selectedCategory ? (
                     <>
+                      {finalTotal > 0 && <span className="text-[13px] font-normal text-[#A9AEB6]">desde </span>}
                       ${finalTotal.toLocaleString('es-UY')}{' '}
                       <span className="text-[13px] font-normal text-[#6B7079]">UYU</span>
                     </>
                   ) : (
-                    <span className="text-[13px] text-[#99BCFF] font-medium">
+                    <span className="text-[13px] text-[#A9AEB6] font-medium">
                       Elegí el tamaño
                     </span>
                   )}
                 </div>
 
                 {discountDetails.totalDiscount > 0 && (
-                  <span className="text-[12px] text-[#99BCFF] font-normal">
+                  <span className="text-[12px] text-[#A9AEB6] font-normal">
                     Ahorro: -${discountDetails.totalDiscount.toLocaleString('es-UY')}
                   </span>
                 )}
@@ -2453,7 +2458,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                 scrollToTop();
               }}
               disabled={currentStep === 1 && !selectedCategory}
-              className="h-[48px] px-6 rounded-[12px] bg-[#1E5EFF] hover:bg-[#1747C7] text-white font-semibold text-[15px] flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
+              className="h-[48px] px-6 rounded-[12px] bg-white hover:bg-[#E6E8EB] text-[#0B0B0C] font-semibold text-[15px] flex items-center gap-2 transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed shrink-0"
             >
               <span>Continuar</span>
               <ArrowRight className="w-4 h-4" />
@@ -2486,7 +2491,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                             e.stopPropagation();
                             handleToggleService(s.tariff.id);
                           }}
-                          className="text-[#99BCFF] hover:underline text-[12px]"
+                          className="text-[#A9AEB6] hover:underline text-[12px]"
                         >
                           Quitar
                         </button>
@@ -2508,7 +2513,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                             e.stopPropagation();
                             handleToggleProduct(p.id);
                           }}
-                          className="text-[#99BCFF] hover:underline text-[12px]"
+                          className="text-[#A9AEB6] hover:underline text-[12px]"
                         >
                           Quitar
                         </button>
@@ -2517,7 +2522,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                   ))}
 
                   {discountDetails.totalDiscount > 0 && (
-                    <div className="pt-2 flex items-center justify-between text-[#99BCFF] font-medium text-[13px]">
+                    <div className="pt-2 flex items-center justify-between text-[#A9AEB6] font-medium text-[13px]">
                       <span>Descuentos acumulados:</span>
                       <span className="font-mono tabular-nums">-${discountDetails.totalDiscount.toLocaleString('es-UY')}</span>
                     </div>
@@ -2606,9 +2611,9 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
               <div className="flex items-center justify-between pb-3 border-b border-[#E6E8EB]">
                 <div>
                   <span className="text-[12px] uppercase text-[#6B7079] font-medium block">
-                    {selectedCategory ? `Precio (${selectedCategory})` : 'Precio estimado'}
+                    {selectedCategory ? `Precio desde (${selectedCategory})` : 'Precio desde'}
                   </span>
-                  <span className="text-[20px] font-bold font-mono tabular-nums text-[#1E5EFF]">
+                  <span className="text-[20px] font-bold font-mono tabular-nums text-[#0B0B0C]">
                     ${categoryKey ? (detailModalService.prices?.[categoryKey] || 0).toLocaleString('es-UY') : (detailModalService.prices?.mediano || 0).toLocaleString('es-UY')} UYU
                   </span>
                 </div>
@@ -2670,7 +2675,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                   <div className="space-y-2 bg-[#F5F6F7] p-4 rounded-[12px] border border-[#E6E8EB]">
                     {detailModalService.included_steps.map((st, i) => (
                       <div key={i} className="flex items-start gap-2.5 text-[#3A3D42] text-[13px]">
-                        <span className="w-5 h-5 rounded-full bg-[#1E5EFF] text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">
+                        <span className="w-5 h-5 rounded-full bg-[#0B0B0C] text-white flex items-center justify-center text-[11px] font-bold shrink-0 mt-0.5">
                           {i + 1}
                         </span>
                         <span className="leading-snug">{st}</span>
@@ -2721,7 +2726,7 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
                 className={`w-full h-[52px] rounded-[12px] font-semibold text-[15px] flex items-center justify-center gap-2 cursor-pointer transition-colors shadow-xs ${
                   selectedServiceIds.includes(detailModalService.id)
                     ? 'bg-[#0B0B0C] text-white'
-                    : 'bg-[#1E5EFF] hover:bg-[#1747C7] text-white'
+                    : 'bg-[#0B0B0C] hover:bg-[#2A2D31] text-white'
                 }`}
               >
                 {selectedServiceIds.includes(detailModalService.id) ? (

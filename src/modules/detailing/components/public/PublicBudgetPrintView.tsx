@@ -26,7 +26,7 @@ export const PublicBudgetPrintView: React.FC<PublicBudgetPrintViewProps> = ({
       {/* Botones de acción flotantes (ocultos al imprimir) */}
       <div className="print:hidden w-full max-w-3xl mb-4 flex items-center justify-between bg-white border border-[#E6E8EB] p-3.5 rounded-[14px] text-[#0B0B0C] shadow-lg">
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-[8px] bg-[#EEF3FF] text-[#1E5EFF] flex items-center justify-center">
+          <div className="w-8 h-8 rounded-[8px] bg-[#F0F1F2] text-[#0B0B0C] flex items-center justify-center">
             <Sparkles className="w-4 h-4" />
           </div>
           <div>
@@ -39,7 +39,7 @@ export const PublicBudgetPrintView: React.FC<PublicBudgetPrintViewProps> = ({
           <button
             type="button"
             onClick={handlePrint}
-            className="px-4 py-2.5 rounded-[10px] bg-[#1E5EFF] hover:bg-[#1747C7] text-white text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
+            className="px-4 py-2.5 rounded-[10px] bg-[#0B0B0C] hover:bg-[#2A2D31] text-white text-[13px] font-semibold flex items-center gap-1.5 transition-colors cursor-pointer shadow-xs"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Imprimir / Guardar PDF</span>
@@ -192,10 +192,10 @@ export const PublicBudgetPrintView: React.FC<PublicBudgetPrintViewProps> = ({
               <tfoot className="bg-[#F5F6F7] border-t-2 border-[#E6E8EB]">
                 {request.applied_discount && request.applied_discount.discount_amount > 0 && (
                   <tr>
-                    <td colSpan={2} className="py-2 px-4 font-medium text-[13px] text-[#1E5EFF] text-right">
+                    <td colSpan={2} className="py-2 px-4 font-medium text-[13px] text-[#0B0B0C] text-right">
                       {request.applied_discount.discount_name} {request.applied_discount.coupon_code ? `(${request.applied_discount.coupon_code})` : ''}:
                     </td>
-                    <td className="py-2 px-4 font-mono font-bold text-[13px] text-[#1E5EFF] text-right tabular-nums">
+                    <td className="py-2 px-4 font-mono font-bold text-[13px] text-[#0B0B0C] text-right tabular-nums">
                       -$ {request.applied_discount.discount_amount.toLocaleString('es-UY')}
                     </td>
                   </tr>
@@ -204,7 +204,7 @@ export const PublicBudgetPrintView: React.FC<PublicBudgetPrintViewProps> = ({
                   <td colSpan={2} className="py-3 px-4 font-bold text-[15px] text-[#0B0B0C] text-right">
                     TOTAL ESTIMADO:
                   </td>
-                  <td className="py-3 px-4 font-mono font-bold text-[18px] text-[#1E5EFF] text-right tabular-nums">
+                  <td className="py-3 px-4 font-mono font-bold text-[18px] text-[#0B0B0C] text-right tabular-nums">
                     $ {request.total_amount.toLocaleString('es-UY')}
                   </td>
                 </tr>
@@ -213,15 +213,15 @@ export const PublicBudgetPrintView: React.FC<PublicBudgetPrintViewProps> = ({
           </div>
 
           {request.next_service_coupon_code && (
-            <div className="mt-3 p-3.5 rounded-[12px] bg-[#EEF3FF] border border-[#1E5EFF]/25 flex items-center justify-between text-[13px]">
+            <div className="mt-3 p-3.5 rounded-[12px] bg-[#F0F1F2] border border-[#0B0B0C]/25 flex items-center justify-between text-[13px]">
               <div className="flex items-center gap-2.5">
-                <Sparkles className="w-4 h-4 text-[#1E5EFF]" />
+                <Sparkles className="w-4 h-4 text-[#0B0B0C]" />
                 <div>
                   <span className="font-semibold text-[#0B0B0C] block">¡Cupón regalo para tu próximo servicio o para un amigo!</span>
                   <span className="text-[12px] text-[#6B7079]">Presentá este cupón en el taller para obtener un 10% de descuento.</span>
                 </div>
               </div>
-              <span className="font-mono font-bold text-[14px] bg-white px-3 py-1 rounded-[8px] border border-[#1E5EFF]/30 text-[#1E5EFF]">
+              <span className="font-mono font-bold text-[14px] bg-white px-3 py-1 rounded-[8px] border border-[#0B0B0C]/30 text-[#0B0B0C]">
                 {request.next_service_coupon_code}
               </span>
             </div>
@@ -231,7 +231,7 @@ export const PublicBudgetPrintView: React.FC<PublicBudgetPrintViewProps> = ({
         {/* Condiciones del Taller */}
         <div className="bg-[#F5F6F7] p-4 rounded-[12px] border border-[#E6E8EB] space-y-2 text-[12px] text-[#6B7079] leading-relaxed">
           <div className="font-semibold text-[#0B0B0C] flex items-center gap-1.5 text-[13px]">
-            <ShieldCheck className="w-4 h-4 text-[#1E5EFF]" />
+            <ShieldCheck className="w-4 h-4 text-[#0B0B0C]" />
             <span>Condiciones y Reglas de DetailVlak</span>
           </div>
           <ul className="space-y-1 list-disc list-inside">

@@ -12,7 +12,12 @@ export const App: React.FC = () => {
   const search = typeof window !== 'undefined' ? window.location.search : '';
   const pathname = typeof window !== 'undefined' ? window.location.pathname.toLowerCase() : '';
 
+  const hostname = typeof window !== 'undefined' ? window.location.hostname.toLowerCase() : '';
+  // Dominio exclusivo para clientes: solo muestra la web de presupuestos, nunca el hub
+  const isBudgetOnlyHost = hostname.startsWith('detailvlak');
+
   const isPublicBudget =
+    isBudgetOnlyHost ||
     pathname === '/presupuesto' ||
     pathname.startsWith('/presupuesto') ||
     search.includes('public=presupuesto') ||
