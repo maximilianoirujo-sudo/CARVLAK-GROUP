@@ -3,6 +3,7 @@ import {
   Sparkles,
   Car,
   CheckCircle2,
+  TrendingUp,
   Phone,
   MessageCircle,
   Clock,
@@ -1080,6 +1081,70 @@ ${createdRequest.comments ? `\n💬 *Comentarios:* ${createdRequest.comments}\n`
               </button>
             </div>
           </HeroVideoBackground>
+
+          {/* Pack Venta: preparar el auto para venderlo mejor */}
+          {(() => {
+            const packIds = ['interior', 'pulido'];
+            const packTariffs = packIds
+              .map((id) => activeTariffs.find((t) => t.id === id))
+              .filter(Boolean) as DetailingTariff[];
+            if (packTariffs.length < 2) return null;
+            const sub = packTariffs.reduce((sum, t) => {
+              const base = t.prices?.chico || 0;
+              const promo = t.promo_price && t.promo_price > 0 && t.promo_price < base ? t.promo_price : base;
+              return sum + promo;
+            }, 0);
+            const rule = promoRules?.tiered_quantity_enabled
+              ? [...(promoRules.tiered_quantity_rules || [])]
+                  .filter((r) => r.min_services <= packIds.length)
+                  .sort((x, y) => y.min_services - x.min_services)[0]
+              : undefined;
+            const packFrom = Math.round(sub * (1 - (rule?.discount_percent || 0) / 100));
+            const video = packTariffs.find((t) => t.id === 'pulido')?.video_url || '';
+            const addPack = () => {
+              setSelectedServiceIds((prev) => Array.from(new Set([...prev, ...packIds])));
+              scrollToConfig();
+            };
+            return (
+              <div className="pt-6">
+                <div className="rounded-[18px] bg-[#0B0B0C] text-white overflow-hidden flex">
+                  <div className="flex-1 min-w-0 p-5 sm:p-6 space-y-3">
+                    <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#A9AEB6]">
+                      <TrendingUp className="w-3.5 h-3.5" /> Pack Venta
+                    </span>
+                    <h2 className="text-[21px] sm:text-[24px] font-bold leading-[1.15] tracking-tight">
+                      ¿Querés vender tu auto y sacarle la máxima ganancia?
+                    </h2>
+                    <p className="text-[13px] sm:text-[14px] text-[#C9CCD1] leading-relaxed">
+                      Un auto prolijo se vende más rápido y a mejor precio: puede sumar entre un 10% y un 15% a su valor de venta.
+                    </p>
+                    <ul className="space-y-1.5 text-[13px] sm:text-[14px]">
+                      <li className="flex items-start gap-2"><Check className="w-4 h-4 mt-0.5 shrink-0 text-white" /> Limpieza integral de interior</li>
+                      <li className="flex items-start gap-2"><Check className="w-4 h-4 mt-0.5 shrink-0 text-white" /> Pulido y corrección de pintura</li>
+                    </ul>
+                    <div className="flex items-end justify-between gap-3 pt-1 flex-wrap">
+                      <div className="leading-none">
+                        <span className="block text-[11px] uppercase tracking-wide text-[#A9AEB6] mb-1">desde</span>
+                        <span className="text-[22px] font-bold font-mono tabular-nums">${packFrom.toLocaleString('es-UY')}</span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={addPack}
+                        className="h-[46px] px-5 rounded-[12px] bg-white hover:bg-[#E6E8EB] text-[#0B0B0C] font-semibold text-[14px] inline-flex items-center gap-2 transition-colors cursor-pointer active:scale-98"
+                      >
+                        Quiero el Pack Venta <ArrowRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                  {video.includes('.mp4') && (
+                    <div className="w-[104px] sm:w-[170px] shrink-0 relative">
+                      <video src={video} autoPlay muted loop playsInline preload="metadata" className="absolute inset-0 w-full h-full object-cover" />
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })()}
 
           {/* 3 datos de confianza en fila con íconos de línea grises */}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-5 pb-1">
